@@ -10,7 +10,7 @@ It starts in the bottom right corner of the screen. Drag it anywhere and it stay
 ./build.sh
 ```
 
-This builds the app into `~/Applications/Countdown.app`. It needs Apple's command line developer tools (`xcode-select --install`).
+This builds the app into `~/Applications/Countdown.app` and links the `countdown` command into `~/.local/bin` (which needs to be on your `PATH`). It needs Apple's command line developer tools (`xcode-select --install`).
 
 ## Use
 
@@ -22,15 +22,16 @@ Right-click the card:
 
 ## From the terminal
 
-These work only when Countdown is not running. Quit it first.
-
 ```sh
-open ~/Applications/Countdown.app                    # start
-osascript -e 'quit app "Countdown"'                  # quit
-open ~/Applications/Countdown.app --args --in 600    # count down 10 minutes (not saved)
-
-# Saved title and time (counts down to that time every day)
-defaults write local.countdown label "Mincha"
-defaults write local.countdown hour -int 13
-defaults write local.countdown minute -int 30
+countdown 6pm                 # count down to 6:00 PM
+countdown 5:45 p.m. Mincha    # count down to 5:45 PM, titled "Mincha"
+countdown 17:45               # 24-hour time also works
+countdown 5:45                # no am/pm: whichever 5:45 comes next
+countdown 10m                 # count down 10 minutes (also 90s, 1h, 1h30m)
+countdown                     # start Countdown with the saved time
+countdown stop                # quit Countdown
 ```
+
+A time and its title are saved, so Countdown keeps them the next time it starts. With no title, the title is "Countdown". A length like `10m` is not saved, and it shows the saved title.
+
+The command restarts Countdown if it's already running. The saved settings are in `defaults read local.countdown`.
