@@ -47,7 +47,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         panel.hasShadow = true
         panel.hidesOnDeactivate = false
         panel.isMovableByWindowBackground = true
-        panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
 
         let card = CardView(frame: NSRect(origin: .zero, size: size))
         card.material = .hudWindow
@@ -95,12 +94,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applyLevel() {
         let on = defaults.bool(forKey: "onTop")
         panel.level = on ? .floating : .normal
+        // On top: show on every desktop and over full screen apps.
+        // Off: act like a normal window that stays on one desktop.
+        panel.collectionBehavior = on ? [.canJoinAllSpaces, .fullScreenAuxiliary] : [.managed]
         topItem.state = on ? .on : .off
     }
 
     @objc func toggleTop() {
-        defaults.set(!defaults.bool(forKey: "onTop"), forKey: "onTop")
+        let on = !defaults.bool(forKey: "onTop")
+        defaults.set(on, forKey: "onTop")
         applyLevel()
+        // Go behind the other windows right away, not only after switching apps.
+        if !on { panel.orderBack(nil) }
     }
 
     func tick() {
