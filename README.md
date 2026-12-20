@@ -6,11 +6,27 @@ It starts in the bottom right corner of the screen. Drag it anywhere and it stay
 
 ## Install
 
+Paste this into Terminal:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/yyjosef/countdown/main/install.sh | sh
+```
+
+This downloads the latest release, puts the app in `~/Applications/Countdown.app` and the `countdown` command in `~/.local/bin` (which needs to be on your `PATH`). It runs on macOS 13 or later, on Apple Silicon and Intel Macs. Run the same line again to update.
+
+The app isn't signed with an Apple developer account. Installed this way it opens without a warning, because macOS only checks apps downloaded by a browser, Mail or AirDrop.
+
+To remove it, quit Countdown and delete `~/Applications/Countdown.app` and `~/.local/bin/countdown`.
+
+## Build from source
+
 ```sh
 ./build.sh
 ```
 
-This builds the app into `~/Applications/Countdown.app` and links the `countdown` command into `~/.local/bin` (which needs to be on your `PATH`). It needs Apple's command line developer tools (`xcode-select --install`).
+This builds the app into `~/Applications/Countdown.app` and links the `countdown` command into `~/.local/bin`. It needs Apple's command line developer tools (`xcode-select --install`).
+
+To publish a new release, raise `CFBundleShortVersionString` in `Info.plist` and run `./release.sh` (needs `gh`).
 
 ## Use
 
