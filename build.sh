@@ -16,6 +16,8 @@ for arch in arm64 x86_64; do
 done
 lipo -create "$tmp/arm64" "$tmp/x86_64" -output "$app/Contents/MacOS/Countdown"
 
+# Drop extra file attributes (like a download tag on the icon) before signing.
+xattr -cr "$app"
 codesign --force -s - "$app"
 echo "Installed $app"
 

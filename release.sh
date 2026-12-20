@@ -9,6 +9,6 @@ version=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' Info.pli
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-ditto -c -k --keepParent "$HOME/Applications/Countdown.app" "$tmp/Countdown.zip"
+ditto -c -k --norsrc --noextattr --keepParent "$HOME/Applications/Countdown.app" "$tmp/Countdown.zip"
 
 gh release create "v$version" "$tmp/Countdown.zip" --title "Countdown $version" --generate-notes
