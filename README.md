@@ -51,3 +51,7 @@ countdown stop                # quit Countdown
 A time and its title are saved, so Countdown keeps them the next time it starts. With no title, the title is "Countdown". A length like `10m` is not saved, and it shows the saved title.
 
 The command restarts Countdown if it's already running. The saved settings are in `defaults read local.countdown`.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
